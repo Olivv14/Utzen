@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utzen — Lámparas de Videojuegos y Anime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="logo.png" alt="Utzen Logo" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-text">Utzen</span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-link active">Catálogo</a>
+        <a href="#" class="nav-link">Colecciones</a>
+        <a href="#" class="nav-link">Nosotros</a>
+      </nav>
+      <button class="btn-add-header" onclick="abrirModalAñadir()">+ Añadir producto</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Iluminación artesanal</p>
+      <h1 class="hero-title">Lámparas que nacieron<br>de tus mundos favoritos</h1>
+      <p class="hero-desc">Cada pieza es única. Inspiradas en videojuegos y anime,<br>diseñadas para hacer de tu espacio algo extraordinario.</p>
+    </div>
+  </section>
+
+  <!-- BANNER DE CATEGORÍAS -->
+  <section class="categories">
+    <div class="container">
+      <div class="category-pills">
+        <button class="pill active" data-cat="Todos">Todos</button>
+        <button class="pill" data-cat="Videojuegos">Videojuegos</button>
+        <button class="pill" data-cat="Anime">Anime</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID DE PRODUCTOS -->
+  <section class="catalog">
+    <div class="container">
+      <div id="productos-grid" class="productos-grid">
+        <!-- Los productos se cargan dinámicamente desde la API -->
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Cargando productos...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: AÑADIR / EDITAR PRODUCTO -->
+  <div id="modal" class="modal">
+    <div class="modal-overlay" onclick="cerrarModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="cerrarModal()">✕</button>
+      <h2 id="modal-titulo" class="modal-title">Añadir Producto</h2>
+      <form id="producto-form">
+        <input type="hidden" id="producto-id">
+        <div class="form-group">
+          <label for="nombre">Nombre del producto *</label>
+          <input type="text" id="nombre" placeholder="Ej: Lámpara Zelda — Master Sword" required>
+        </div>
+        <div class="form-group">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" rows="3" placeholder="Describe el producto..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="precio">Precio (€) *</label>
+            <input type="number" id="precio" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <select id="categoria">
+              <option value="Videojuegos">Videojuegos</option>
+              <option value="Anime">Anime</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="imagen">URL de la imagen</label>
+          <input type="url" id="imagen" placeholder="https://i.imgur.com/...">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-text">Utzen</span>
+          <p>Lámparas artesanales inspiradas en los mundos que amas.</p>
+        </div>
+        <div class="footer-links">
+          <p>API REST eCommerce — Express + MySQL</p>
+          <p class="footer-copy">Entrega académica — 2026</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "utzen",
+  "version": "1.0.0",
+  "description": "Utzen — Lamparas inspiradas en videojuegos y anime. API REST eCommerce.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": ["ecommerce", "api", "express", "lamparas", "anime"],
+  "author": "Oliver & Krillin",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5",
+    "cors": "^2.8.5"
+  }
+}
