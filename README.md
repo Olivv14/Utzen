@@ -1,65 +1,64 @@
 # Utzen — Lámparas de Videojuegos y Anime
 
-API REST eCommerce construida con Express + MySQL + frontend vanilla.
+API REST eCommerce con Express + MySQL. Tienda online de lámparas artesanales inspiradas en mundos de videojuegos y anime.
 
 ---
 
-## 🚀 Cómo ponerlo en marcha
+## 📦 Instalación
 
-### 1. Instalar dependencias
+### 1. Requisitos previos
+
+- **Node.js** (v14 o superior)
+- **MySQL** (XAMPP, MAMP, o servidor de universidad)
+- **Git** (opcional, para clonar)
+
+### 2. Clonar el proyecto
+
+```bash
+git clone https://github.com/Olivv14/Utzen.git
+cd Utzen
+```
+
+### 3. Instalar dependencias
 
 ```bash
 npm install
 ```
 
-### 2. Crear la base de datos MySQL
+### 4. Crear la base de datos
 
-1. Abre **XAMPP** → activa **Apache** y **MySQL**
-2. Entra en [phpMyAdmin](http://localhost/phpmyadmin)
-3. Ve a **Importar** → sube el archivo `schema.sql`
+1. Abre **XAMPP** → Activa **Apache** y **MySQL**
+2. Ve a **http://localhost/phpmyadmin**
+3. Ve a la pestaña **"Importar"**
+4. Selecciona el archivo **`schema.sql`** del proyecto
+5. Haz clic en **"Continuar"**
 
-O desde terminal MySQL:
+> Esto crea automáticamente la base de datos `utzen_db` con la tabla `productos` y 8 productos de prueba.
 
-```sql
-SOURCE schema.sql;
-```
+### 5. Configurar la conexión (si es necesario)
 
-### 3. Configurar la conexión MySQL
-
-Abre `db.js` y ajusta si tu configuración es diferente:
+Abre **`db.js`** y ajusta los datos si tu configuración es diferente:
 
 ```js
 const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',       // ← tu usuario
-  password: '',        // ← tu contraseña (en XAMPP suele estar vacía)
-  database: 'utzen_db'
+  host: 'localhost',    // Dirección del servidor MySQL
+  user: 'root',        // Usuario (por defecto en XAMPP es 'root')
+  password: '',         // Contraseña (en XAMPP suele estar vacía)
+  database: 'utzen_db'  // Nombre de la base de datos
 });
 ```
 
-### 4. Iniciar el servidor
+### 6. Iniciar el servidor
 
 ```bash
 npm start
 ```
 
-Abre **http://localhost:3000** en tu navegador.
-
----
-
-## 📁 Estructura del proyecto
+Verás:
 
 ```
-utzen/
-├── app.js          # Servidor Express + rutas API REST
-├── db.js           # Conexión MySQL
-├── package.json
-├── schema.sql      # Base de datos + datos de prueba
-├── public/
-│   ├── index.html  # Página principal
-│   ├── style.css   # Estilos (diseño Shopify-inspired)
-│   └── script.js  # Lógica del cliente (fetch API)
-└── README.md
+✅ Conectado a MySQL correctamente — Base de datos: utzen_db
+🚀 Servidor Utzen funcionando en http://localhost:3000
 ```
 
 ---
@@ -68,56 +67,83 @@ utzen/
 
 | Método | Ruta | Descripción |
 |--------|------|-------------|
-| `GET` | `/api/productos` | Lista todos los productos |
-| `GET` | `/api/productos/:id` | Obtiene un producto por ID |
-| `POST` | `/api/productos` | Crea un nuevo producto |
-| `PUT` | `/api/productos/:id` | Actualiza un producto |
-| `DELETE` | `/api/productos/:id` | Elimina un producto |
+| `GET` | `/productos` | Obtener todos los productos |
+| `GET` | `/productos/:id` | Obtener un producto específico |
+| `POST` | `/productos` | Insertar un nuevo producto |
+| `PUT` | `/productos/:id` | Actualizar un producto existente |
+| `DELETE` | `/productos/:id` | Eliminar un producto |
 
-### Ejemplo POST (crear producto):
+> También disponibles bajo `/api/productos` (ej: `/api/productos`).
 
-```json
-POST /api/productos
-Content-Type: application/json
+### Ejemplos con curl
 
-{
-  "nombre": "Lámpara Zelda — Master Sword",
-  "descripcion": "Lámpara LED inspirada en Zelda",
-  "precio": 34.99,
-  "imagen": "https://i.imgur.com/8fQkZ5E.jpg",
-  "categoria": "Videojuegos"
-}
-```
+```bash
+# Obtener todos los productos
+curl http://localhost:3000/productos
 
-### Ejemplo PUT (actualizar):
+# Obtener producto con ID 1
+curl http://localhost:3000/productos/1
 
-```json
-PUT /api/productos/1
-Content-Type: application/json
+# Insertar un producto nuevo
+curl -X POST http://localhost:3000/productos \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Lámpara Zelda","descripcion":"Espada Maestra LED","precio":34.99,"imagen":"https://i.imgur.com/...","categoria":"Videojuegos"}'
 
-{
-  "nombre": "Lámpara Zelda — Espada Maestra v2",
-  "precio": 39.99
-}
+# Actualizar un producto
+curl -X PUT http://localhost:3000/productos/1 \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Lámpara Zelda — Actualizada","descripcion":"Nueva descripción","precio":39.99,"imagen":"https://i.imgur.com/...","categoria":"Videojuegos"}'
+
+# Eliminar un producto
+curl -X DELETE http://localhost:3000/productos/1
 ```
 
 ---
 
-## ✨ Frontend
+## 🖥️ Frontend
 
-El frontend se comunica con la API mediante `fetch()`:
+Abre **http://localhost:3000** en tu navegador.
 
-- **Mostrar productos** → `GET /api/productos`
-- **Añadir producto** → `POST /api/productos`
-- **Editar producto** → `PUT /api/productos/:id`
-- **Eliminar producto** → `DELETE /api/productos/:id`
+El frontend permite:
+- ✅ Ver todos los productos en grid
+- ✅ Filtrar por categoría (Todos / Videojuegos / Anime)
+- ✅ Añadir nuevos productos
+- ✅ Editar productos existentes
+- ✅ Eliminar productos
+- ✅ Buscar por nombre
 
 ---
 
-## 📝 Notas para la entrega
+## 📁 Estructura del proyecto
 
-- El profesor evaluará: estructura de la API, correcto uso de los verbos HTTP, gestión de errores, diseño del frontend y conexión con la base de datos.
-- Todo el código está comentado y explicado en este README.
-- Los 8 productos de prueba del `schema.sql` cubren las dos categorías (Videojuegos y Anime).
+```
+/Utzen
+├── app.js          # Servidor Express + rutas API
+├── db.js           # Conexión MySQL
+├── package.json    # Dependencias del proyecto
+├── schema.sql      # Script SQL para crear la BD
+├── README.md       # Este archivo
+└── public/
+    ├── index.html  # Página principal
+    ├── style.css   # Estilos (diseño Shopify-inspired)
+    ├── script.js   # Lógica del cliente (CRUD via fetch)
+    └── logo.png    # Logo de la marca
+```
 
-¡Buena suerte! 🐉⚔️
+---
+
+## 🎨 Diseño
+
+- Inspirado en el estilo Shopify: minimalista, elegante, moderno
+- Paleta cálida con acentos llamativos
+- Responsive para móvil y escritorio
+- Tipografía: Inter (body) + Playfair Display (display)
+
+---
+
+## 👥 Autores
+
+- **Oliver** — Desarrollo frontend y backend
+- **Krillin** — Soporte técnico y revisión
+
+Entrega académica — 2026
