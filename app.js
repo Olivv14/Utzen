@@ -27,7 +27,7 @@ const handleQuery = (err, results, res) => {
 const notFound = (res) => res.status(404).json({ error: 'Producto no encontrado' });
 
 // ============================================================
-// RUTAS API ( /api/productos )
+// RUTAS API — /api/productos
 // ============================================================
 
 app.get('/api/productos', (req, res) => {
@@ -68,7 +68,7 @@ app.delete('/api/productos/:id', (req, res) => {
 });
 
 // ============================================================
-// RUTAS EN RAÍZ (como pide el enunciado)
+// RUTAS EN RAÍZ — /productos (requisito del enunciado)
 // ============================================================
 
 app.get('/productos', (req, res) => {
@@ -106,6 +106,25 @@ app.delete('/productos/:id', (req, res) => {
     if (err) return handleQuery(err, result, res);
     result.affectedRows === 0 ? notFound(res) : res.json({ mensaje: 'Producto eliminado correctamente' });
   });
+});
+
+// ============================================================
+// BÚSQUEDA — GET /productos/buscar?q=nombre
+// ============================================================
+app.get('/productos/buscar', (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (!q) return db.query('SELECT * FROM productos ORDER BY id ASC', (err, results) => handleQuery(err, results, res));
+  const sql = 'SELECT * FROM productos WHERE nombre LIKE ? OR descripcion LIKE ? OR categoria LIKE ? ORDER BY id ASC';
+  const like = `%${q}%`;
+  db.query(sql, [like, like, like], (err, results) => handleQuery(err, results, res));
+});
+
+app.get('/api/productos/buscar', (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (!q) return db.query('SELECT * FROM productos ORDER BY id ASC', (err, results) => handleQuery(err, results, res));
+  const sql = 'SELECT * FROM productos WHERE nombre LIKE ? OR descripcion LIKE ? OR categoria LIKE ? ORDER BY id ASC';
+  const like = `%${q}%`;
+  db.query(sql, [like, like, like], (err, results) => handleQuery(err, results, res));
 });
 
 // ============================================================

@@ -14,7 +14,7 @@
   <header class="header">
     <div class="header-inner">
       <div class="logo">
-        <img src="logo.png" alt="Utzen Logo" class="logo-img" onerror="this.style.display='none'">
+        <img src="logo.png" alt="Utzen Logo" class="logo-img">
         <span class="logo-text">Utzen</span>
       </div>
       <nav class="nav">
@@ -35,9 +35,13 @@
     </div>
   </section>
 
-  <!-- BANNER DE CATEGORÍAS -->
+  <!-- BANNER DE CATEGORÍAS + BUSCADOR -->
   <section class="categories">
     <div class="container">
+      <div class="search-bar-wrap">
+        <input type="text" id="buscador" class="search-input" placeholder="Buscar lámpara por nombre, descripción o categoría..." autocomplete="off">
+        <span class="search-icon">🔍</span>
+      </div>
       <div class="category-pills">
         <button class="pill active" data-cat="Todos">Todos</button>
         <button class="pill" data-cat="Videojuegos">Videojuegos</button>
@@ -50,7 +54,6 @@
   <section class="catalog">
     <div class="container">
       <div id="productos-grid" class="productos-grid">
-        <!-- Los productos se cargan dinámicamente desde la API -->
         <div class="loading-spinner">
           <div class="spinner"></div>
           <p>Cargando productos...</p>

@@ -1,149 +1,106 @@
-# Utzen — Lámparas de Videojuegos y Anime
+# Utzen — Proyecto de eCommerce
 
-API REST eCommerce con Express + MySQL. Tienda online de lámparas artesanales inspiradas en mundos de videojuegos y anime.
+Este proyecto lo hice yo para la práctica de Desarrollo de API eCommerce con Express. 
+El objetivo era construir una aplicación web completa con un backend en Node.js y Express 
+que gestionara un catálogo de productos a través de una API REST, conectado a una base 
+de datos MySQL, con un frontend funcional que permitiera interactuar con esa API sin 
+necesidad de recargar la página.
 
----
-
-## 📦 Instalación
-
-### 1. Requisitos previos
-
-- **Node.js** (v14 o superior)
-- **MySQL** (XAMPP, MAMP, o servidor de universidad)
-- **Git** (opcional, para clonar)
-
-### 2. Clonar el proyecto
-
-```bash
-git clone https://github.com/Olivv14/Utzen.git
-cd Utzen
-```
-
-### 3. Instalar dependencias
-
-```bash
-npm install
-```
-
-### 4. Crear la base de datos
-
-1. Abre **XAMPP** → Activa **Apache** y **MySQL**
-2. Ve a **http://localhost/phpmyadmin**
-3. Ve a la pestaña **"Importar"**
-4. Selecciona el archivo **`schema.sql`** del proyecto
-5. Haz clic en **"Continuar"**
-
-> Esto crea automáticamente la base de datos `utzen_db` con la tabla `productos` y 8 productos de prueba.
-
-### 5. Configurar la conexión (si es necesario)
-
-Abre **`db.js`** y ajusta los datos si tu configuración es diferente:
-
-```js
-const db = mysql.createConnection({
-  host: 'localhost',    // Dirección del servidor MySQL
-  user: 'root',        // Usuario (por defecto en XAMPP es 'root')
-  password: '',         // Contraseña (en XAMPP suele estar vacía)
-  database: 'utzen_db'  // Nombre de la base de datos
-});
-```
-
-### 6. Iniciar el servidor
-
-```bash
-npm start
-```
-
-Verás:
-
-```
-✅ Conectado a MySQL correctamente — Base de datos: utzen_db
-🚀 Servidor Utzen funcionando en http://localhost:3000
-```
+Elegí el tema de lámparas inspiradas en videojuegos y anime porque me parecía un 
+nicho interesante que permitía ser creativo tanto en el diseño como en el contenido 
+del catálogo.
 
 ---
 
-## 🌐 Endpoints de la API
+## Lo que hice
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| `GET` | `/productos` | Obtener todos los productos |
-| `GET` | `/productos/:id` | Obtener un producto específico |
-| `POST` | `/productos` | Insertar un nuevo producto |
-| `PUT` | `/productos/:id` | Actualizar un producto existente |
-| `DELETE` | `/productos/:id` | Eliminar un producto |
+### Backend — API REST con Express
 
-> También disponibles bajo `/api/productos` (ej: `/api/productos`).
+El servidor está en `app.js`. Implementé los cinco endpoints que pedía el enunciado:
 
-### Ejemplos con curl
+- `GET /productos` — devuelve todos los productos
+- `GET /productos/:id` — devuelve un producto específico
+- `POST /productos` — inserta un nuevo producto
+- `PUT /productos/:id` — actualiza un producto existente
+- `DELETE /productos/:id` — elimina un producto
 
-```bash
-# Obtener todos los productos
-curl http://localhost:3000/productos
+Los mismos endpoints también están disponibles bajo `/api/productos` para mayor 
+compatibilidad con el frontend.
 
-# Obtener producto con ID 1
-curl http://localhost:3000/productos/1
+Además añadí un endpoint de búsqueda en `/productos/buscar?q=termino` que busca por 
+nombre, descripción o categoría. Esto no lo pedía el enunciado pero me pareció que 
+mejoraba bastante la experiencia.
 
-# Insertar un producto nuevo
-curl -X POST http://localhost:3000/productos \
-  -H "Content-Type: application/json" \
-  -d '{"nombre":"Lámpara Zelda","descripcion":"Espada Maestra LED","precio":34.99,"imagen":"https://i.imgur.com/...","categoria":"Videojuegos"}'
+La conexión con la base de datos MySQL está en `db.js`. Usé la librería mysql2 con 
+consultas parametrizadas para evitar inyecciones SQL.
 
-# Actualizar un producto
-curl -X PUT http://localhost:3000/productos/1 \
-  -H "Content-Type: application/json" \
-  -d '{"nombre":"Lámpara Zelda — Actualizada","descripcion":"Nueva descripción","precio":39.99,"imagen":"https://i.imgur.com/...","categoria":"Videojuegos"}'
+### Base de datos — MySQL
 
-# Eliminar un producto
-curl -X DELETE http://localhost:3000/productos/1
-```
+La base de datos se llama `utzen_db` y tiene una sola tabla llamada `productos` con 
+los campos: id, nombre, descripcion, precio, imagen, categoria y created_at.
+
+En `schema.sql` está el script completo para crear la base de datos y la tabla, 
+incluyendo 8 productos de prueba con lámparas de Zelda, Portal, Dragon Ball, 
+Cyberpunk, Sailor Moon, Studio Ghibli, Halo y Demon Slayer.
+
+### Frontend — HTML/CSS/JS
+
+El frontend está en la carpeta `public/`. Usé un diseño minimalista inspirado en 
+Shopify, con una paleta cálida (blancos, neutros cálidos y un acento en coral/naranja) 
+y tipografía Inter + Playfair Display.
+
+El archivo `script.js` se comunica con la API mediante fetch(). Implementé:
+
+- Carga automática de productos al abrir la página
+- Grid de productos con imagen, nombre, descripción, precio y categoría
+- Filtro por categoría (Todos / Videojuegos / Anime)
+- Buscador en tiempo real que filtra por nombre, descripción o categoría
+- Modal para añadir y editar productos
+- Eliminar productos con confirmación
+- Fallback de imagen si la URL no funciona
+- Manejo de errores cuando el servidor no está disponible o la búsqueda no devuelve resultados
 
 ---
 
-## 🖥️ Frontend
+## Cómo ejecutar el proyecto
 
-Abre **http://localhost:3000** en tu navegador.
-
-El frontend permite:
-- ✅ Ver todos los productos en grid
-- ✅ Filtrar por categoría (Todos / Videojuegos / Anime)
-- ✅ Añadir nuevos productos
-- ✅ Editar productos existentes
-- ✅ Eliminar productos
-- ✅ Buscar por nombre
+1. Asegúrate de tener MySQL running (yo usé XAMPP con Apache y MySQL activos)
+2. Importa `schema.sql` en phpMyAdmin para crear la base de datos y los datos de prueba
+3. Ejecuta `npm install` para instalar las dependencias (express, mysql2, cors)
+4. Ejecuta `npm start` y abre http://localhost:3000
 
 ---
 
-## 📁 Estructura del proyecto
+## Decisiones que tomé
+
+- **Rutas duplicadas:** el enunciado pide `/productos` en la raíz, pero el frontend 
+  hace fetch a `/api/productos`. Implementé ambas para que funcione todo sin conflictos.
+  
+- **Búsqueda local en frontend:** aunque añadí el endpoint de búsqueda en el backend, 
+  el filtrado rápido mientras escribes lo hago directamente en el navegador con la 
+  caché de productos ya cargados. Es más rápido y no saturaba la API.
+
+- **Validación en el cliente y en el servidor:** valido que nombre y precio existan 
+  tanto en el formulario (required) como en el POST/PUT del backend.
+
+---
+
+## Estructura del proyecto
 
 ```
 /Utzen
-├── app.js          # Servidor Express + rutas API
+├── app.js          # Servidor Express + todas las rutas API
 ├── db.js           # Conexión MySQL
-├── package.json    # Dependencias del proyecto
+├── package.json    # Dependencias
 ├── schema.sql      # Script SQL para crear la BD
 ├── README.md       # Este archivo
 └── public/
     ├── index.html  # Página principal
     ├── style.css   # Estilos (diseño Shopify-inspired)
-    ├── script.js   # Lógica del cliente (CRUD via fetch)
+    ├── script.js   # Lógica del cliente (CRUD + filtros)
     └── logo.png    # Logo de la marca
 ```
 
 ---
 
-## 🎨 Diseño
-
-- Inspirado en el estilo Shopify: minimalista, elegante, moderno
-- Paleta cálida con acentos llamativos
-- Responsive para móvil y escritorio
-- Tipografía: Inter (body) + Playfair Display (display)
-
----
-
-## 👥 Autores
-
-- **Oliver** — Desarrollo frontend y backend
-- **Krillin** — Soporte técnico y revisión
-
-Entrega académica — 2026
+Hecho por Oliver — Entrega académica 2026
