@@ -103,4 +103,4 @@ El archivo `script.js` se comunica con la API mediante fetch(). Implementé:
 
 ---
 
-Hecho por Oliver — Entrega académica 2026
+Hecho por Oliver — API - MONLAU 2026
