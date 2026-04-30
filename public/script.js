@@ -66,6 +66,51 @@ function renderizarProductos(productos) {
 }
 
 // ============================================================
+// FILTRADO COMBINADO — categoría × búsqueda
+// ============================================================
+let filtroCategoria = 'Todos';
+let terminoBusqueda = '';
+
+function aplicarFiltros() {
+  let resultado = todosLosProductos;
+
+  if (filtroCategoria !== 'Todos') {
+    resultado = resultado.filter(p => p.categoria === filtroCategoria);
+  }
+
+  if (terminoBusqueda.trim() !== '') {
+    const q = terminoBusqueda.toLowerCase();
+    resultado = resultado.filter(p =>
+      p.nombre.toLowerCase().includes(q) ||
+      (p.descripcion || '').toLowerCase().includes(q) ||
+      p.categoria.toLowerCase().includes(q)
+    );
+  }
+
+  renderizarProductos(resultado);
+}
+
+// ============================================================
+// BUSCADOR POR NOMBRE / DESCRIPCIÓN / CATEGORÍA
+// ============================================================
+document.getElementById('buscador').addEventListener('input', (e) => {
+  terminoBusqueda = e.target.value;
+  aplicarFiltros();
+});
+
+// ============================================================
+// FILTRAR POR CATEGORÍA
+// ============================================================
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    filtroCategoria = btn.dataset.cat;
+    aplicarFiltros();
+  });
+});
+
+// ============================================================
 // AÑADIR PRODUCTO (abre modal vacío)
 // ============================================================
 function abrirModalAñadir() {
@@ -157,25 +202,6 @@ async function eliminarProducto(id) {
     console.error(err);
   }
 }
-
-// ============================================================
-// FILTRAR POR CATEGORÍA
-// ============================================================
-document.querySelectorAll('.pill').forEach(btn => {
-  btn.addEventListener('click', () => {
-    // Actualizar pill activo
-    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-
-    const cat = btn.dataset.cat;
-    if (cat === 'Todos') {
-      renderizarProductos(todosLosProductos);
-    } else {
-      const filtrados = todosLosProductos.filter(p => p.categoria === cat);
-      renderizarProductos(filtrados);
-    }
-  });
-});
 
 // ============================================================
 // CIERRE DE MODAL CON ESC
